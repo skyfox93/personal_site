@@ -17,7 +17,6 @@ function playVid(e) {
     videoEl.src = e.target.dataset.url
     videoContainer.style.display = 'block'
     videoEl.style.display = 'block'
-    vidPlay = true;
     videoEl.scrollIntoView();
   }
 }

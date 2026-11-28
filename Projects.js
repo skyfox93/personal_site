@@ -37,6 +37,29 @@ let projects = [
         this.data = data
     }
 
+    // Muted, looping, chrome-less version of the Vimeo embed for the card thumbnail
+    getPreviewURL() {
+        if (!this.data.videoURL || !this.data.videoURL.includes('player.vimeo.com')) return null
+        const url = new URL(this.data.videoURL)
+        url.searchParams.set('background', '1')
+        url.searchParams.set('autoplay', '1')
+        url.searchParams.set('muted', '1')
+        url.searchParams.set('loop', '1')
+        url.searchParams.set('dnt', '1')
+        return url.toString()
+    }
+
+    getPreviewHtml() {
+        const previewURL = this.getPreviewURL()
+        if (!previewURL) {
+            return `<div class='card-image' style='background-image:url(${this.data.imageURL})'></div>`
+        }
+        return (
+            `<div class='card-image card-preview' style='background-image:url(${this.data.imageURL})' data-preview-url="${previewURL}">
+            </div>`
+        )
+    }
+
     getHtml() {
         return (
             `
@@ -44,8 +67,7 @@ let projects = [
                 <div class='card-title'>
                   ${this.data.title}
                 </div>
-                <div class='card-image' style='background-image:url(${this.data.imageURL})'>
-                </div>
+                ${this.getPreviewHtml()}
                 <div class='card-description'>
                   ${this.data.description}
                 </div>
@@ -80,6 +102,36 @@ let projects = [
   
   const projectsContainer = document.querySelector('#projects-container')
   renderProjects(initalizedProjects,projectsContainer)
+
+  // Load autoplay previews only when a card scrolls into view, and pause them
+  // (by unloading the iframe) when it leaves. Users who prefer reduced motion
+  // keep the static screenshot.
+  const loadPreviews = () => {
+    const previews = projectsContainer.querySelectorAll('.card-preview')
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (!('IntersectionObserver' in window)) return
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(({ target, isIntersecting }) => {
+        const iframe = target.querySelector('iframe')
+        if (isIntersecting && !iframe) {
+          const frame = document.createElement('iframe')
+          frame.src = target.dataset.previewUrl
+          frame.title = 'Project video preview'
+          frame.allow = 'autoplay; fullscreen'
+          frame.tabIndex = -1
+          frame.setAttribute('aria-hidden', 'true')
+          frame.addEventListener('load', () => frame.classList.add('loaded'))
+          target.appendChild(frame)
+        } else if (!isIntersecting && iframe) {
+          iframe.remove()
+        }
+      })
+    }, { rootMargin: '200px 0px' })
+
+    previews.forEach((el) => observer.observe(el))
+  }
+  loadPreviews()
   
   
   

@@ -307,6 +307,29 @@ body {
   background-position: center;
 }
 
+/* Autoplay video preview: 16:9 box, screenshot shows until the video loads */
+.card-preview {
+  position: relative;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background-color: #000;
+}
+
+.card-preview iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.card-preview iframe.loaded {
+  opacity: 1;
+}
+
 a.menu-link {
   text-decoration: none;
 }
