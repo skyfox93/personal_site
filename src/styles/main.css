@@ -60,7 +60,6 @@ body {
 
 .flex-centered {
   display: flex;
-  align-items: center;
   flex-wrap: wrap;
   flex-grow: 1;
   justify-content: center;
@@ -71,7 +70,8 @@ body {
   top: 0;
   width: 100%;
   background-image: url('/images/banner.jpg');
-  height: 100vh;
+  height: 90vh;
+  max-height:800px;
   color: white;
   display: flex;
   flex-direction: column;
@@ -195,10 +195,6 @@ body {
   padding: 1em;
   margin-top:100px;
   box-sizing: border-box;
-
-
-
-
 }
 
 #projects-container {
@@ -398,8 +394,6 @@ a.menu-link {
   width: 100%;
   z-index: 0;
   }
-
-
 
 /* MIND-MAP NAV: headshot in the middle, one branch in each direction:
    sections top / right / bottom, external links on the left */

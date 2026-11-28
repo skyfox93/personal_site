@@ -240,7 +240,7 @@
   .post-card {
     grid-template-columns: 1fr;
     grid-template-rows: 130px minmax(0, 1fr);
-    height: 540px;
+    height: 70vh;
   }
 
   .post-card-media {
