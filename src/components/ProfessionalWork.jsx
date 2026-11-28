@@ -7,7 +7,7 @@ export default function ProfessionalWork() {
       <div className='card-container'>
         {jobs.map((job) => (
           <div key={job.company} className='card full-width'>
-            <div className='company-image' style={{ backgroundImage: `url('${job.imageURL}')` }}>
+            <div className='company-image' style={{ backgroundImage: `url('${job.imageURL}')`, backgroundSize:"contain"}}>
               <h2 className='company-title'>{job.company}</h2>
             </div>
             <div className='card-body'>

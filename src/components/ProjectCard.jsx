@@ -62,25 +62,25 @@ export default function ProjectCard({ project, onPlayVideo }) {
       <div className='card-title'>{title}</div>
       <CardImage imageURL={imageURL} videoURL={videoURL} />
       <div className='card-description'>{description}</div>
-      <div className='built-with'>
-        Built with: {tech.map((t) => <span key={t} className='tech-keyword'>{t}</span>)}
-      </div>
       <div className='card-menu'>
         {videoURL && (
           <button type='button' className='menu-link video' onClick={() => onPlayVideo(videoURL)} aria-label={`Watch ${title} demo video`}>
-            <img src='/images/movie-icon2.svg' className='icon' alt='' />
+            <img src='/images/movie-icon2.svg' className='icon' alt='' /> Video
           </button>
         )}
         {url && (
           <a href={url} className='menu-link' aria-label={`Open ${title}`}>
-            <img src='/images/open-demo.svg' className='icon' alt='' />
+            <img src='/images/open-demo.svg' className='icon' alt='' /> Live
           </a>
         )}
         {code && (
           <a href={code} className='menu-link' aria-label={`${title} source on GitHub`}>
-            <img src='/images/github-mark-white.png' className='icon' alt='' />
+            <img src='/images/github-mark-white.png' className='icon' alt='' /> Code
           </a>
         )}
+      </div>
+      <div className='built-with'>
+        Built with: {tech.map((t) => <span key={t} className='tech-keyword'>{t}</span>)}
       </div>
     </div>
   )

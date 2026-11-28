@@ -15,7 +15,8 @@
   font-weight: bold;
 }
 
-#projects-container .built-with {
+
+.techstack {
   display: block;
 }
 
@@ -35,6 +36,7 @@
   padding: 0.25em;
   margin: 3px;
   margin-top:1em;
+  display:inline-block;
 }
 
 .menu-link {
@@ -709,4 +711,12 @@ button.menu-link {
 
 .video-close-button #video-close {
   position: static;
+}
+
+.card-menu .menu-link {
+  color: #ffffffc1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4em;
 }

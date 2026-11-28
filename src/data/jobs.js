@@ -1,4 +1,20 @@
 export const jobs = [
+  // {
+  //   company: 'Brooklyn International Folk Dancers',
+  //   dates: 'Freelance · 2026',
+  //   imageURL: '/images/folk_dancing_3.png',
+  //   description: 'Website setup and design, event-import scripts, webmail hosting',
+  //   tech: ['WordPress', "PHP", "Python"],
+  // },
+  {
+    company: 'Locusive',
+    dates: 'Freelance · 2022',
+    imageURL: '/images/locusive.png',
+    description:
+      'Built an AI-powered Slack bot that answers questions using ChatGPT and Google search, ' +
+      'plus a Notion data integration.',
+    tech: ['Java', "RAG", "Embeddings", "ChatGTP", 'Slack API', 'Notion API'],
+  },
   {
     company: 'Apteo',
     dates: '2019 - 2021',
