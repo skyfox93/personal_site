@@ -20,7 +20,7 @@ function useParticles(ref) {
   }, [ref])
 }
 
-export default function Projects({ onPlayVideo }) {
+export default function Projects() {
   const particlesRef = useRef(null)
   useParticles(particlesRef)
 
@@ -30,7 +30,7 @@ export default function Projects({ onPlayVideo }) {
       <h2>Fun Projects</h2>
       <div id='projects-container'>
         {projects.map((project) => (
-          <ProjectCard key={project.title} project={project} onPlayVideo={onPlayVideo} />
+          <ProjectCard key={project.title} project={project} />
         ))}
       </div>
     </div>

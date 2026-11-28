@@ -36,7 +36,9 @@
 .post-card {
   position: relative;
   display: grid;
-  grid-template-columns: 1fr 2fr;
+  /* minmax(0, …) so wide content (code blocks, long URLs) scrolls inside the
+     reader instead of widening its column and squeezing the image to 0px */
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
   grid-template-rows: minmax(0, 1fr);
   height: 460px;
   width: 100%;
@@ -85,6 +87,7 @@
   flex-direction: column;
   gap: 0.6rem;
   min-height: 0;
+  min-width: 0;
   padding: 1.25rem 1.5rem;
 }
 
@@ -238,7 +241,7 @@
   }
 
   .post-card {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     grid-template-rows: 130px minmax(0, 1fr);
     height: 70vh;
   }

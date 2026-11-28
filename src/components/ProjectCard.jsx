@@ -55,7 +55,7 @@ function CardImage({ imageURL, videoURL }) {
   )
 }
 
-export default function ProjectCard({ project, onPlayVideo }) {
+export default function ProjectCard({ project }) {
   const { title, description, url, videoURL, imageURL, code, tech } = project
   return (
     <div className='project-card'>
@@ -63,11 +63,6 @@ export default function ProjectCard({ project, onPlayVideo }) {
       <CardImage imageURL={imageURL} videoURL={videoURL} />
       <div className='card-description'>{description}</div>
       <div className='card-menu'>
-        {videoURL && (
-          <button type='button' className='menu-link video' onClick={() => onPlayVideo(videoURL)} aria-label={`Watch ${title} demo video`}>
-            <img src='/images/movie-icon2.svg' className='icon' alt='' /> Video
-          </button>
-        )}
         {url && (
           <a href={url} className='menu-link' aria-label={`Open ${title}`}>
             <img src='/images/open-demo.svg' className='icon' alt='' /> Live
