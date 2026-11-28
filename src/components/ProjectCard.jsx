@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
 
-// Muted, looping, chrome-less version of the Vimeo embed for the card thumbnail
+// Muted, looping Vimeo embed for the card, with Vimeo's own player controls
 const previewUrlFor = (videoURL) => {
   if (!videoURL?.includes('player.vimeo.com')) return null
   const url = new URL(videoURL)
-  for (const param of ['background', 'autoplay', 'muted', 'loop', 'dnt']) url.searchParams.set(param, '1')
+  for (const param of ['autoplay', 'muted', 'loop', 'dnt']) url.searchParams.set(param, '1')
+  for (const param of ['title', 'byline', 'portrait']) url.searchParams.set(param, '0')
   return url.toString()
 }
 
@@ -44,9 +45,8 @@ function CardImage({ imageURL, videoURL }) {
         <iframe
           src={previewUrl}
           title='Project video preview'
-          allow='autoplay; fullscreen'
-          tabIndex={-1}
-          aria-hidden='true'
+          allow='autoplay; fullscreen; picture-in-picture'
+          allowFullScreen
           className={loaded ? 'loaded' : undefined}
           onLoad={() => setLoaded(true)}
         />
