@@ -1,0 +1,721 @@
+* {
+  box-sizing: border-box;
+}
+
+/* VARIABLES */
+:root {
+  --trans_black: rgba(0, 0, 0, 0.5);
+  --medium_slate: #6F8695;
+  --trans_white: rgba(255,255,255, 0.5);
+
+}
+
+.interest {
+  color: white;
+  font-weight: bold;
+}
+
+#projects-container .built-with {
+  display: block;
+}
+
+.tech, .built-with {
+  display: inline-block;
+  margin: 1em auto;
+  line-height: 2em;
+  color: #ffffffc1;
+  background-color: rgb(0, 0, 0, 0.1);
+  padding: 1em;
+}
+
+.tech-keyword, .menu-link {
+  background-color: var(--trans_black);
+  white-space: nowrap;
+  border-radius: 3px;
+  padding: 0.25em;
+  margin: 3px;
+  margin-top:1em;
+}
+
+.menu-link {
+  font-size: 18px;
+  box-shadow: #0A2542;
+  width:12ch;
+
+}
+
+.section {
+  margin-top: 3em;
+  text-align: center;
+}
+
+body {
+  padding: 0;
+  margin: 0;
+  color: white;
+  box-sizing: border-box;
+  background-image: url('/images/background.jpg');
+  font-family: 'Open Sans', sans-serif;
+}
+
+.flex-centered {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  flex-grow: 1;
+  justify-content: center;
+  width: 100%;
+}
+
+.title-banner {
+  top: 0;
+  width: 100%;
+  background-image: url('/images/banner.jpg');
+  height: 100vh;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  background-size: cover;
+  background-position: center;
+}
+
+#close-nav {
+  display: none;
+}
+
+.bare-section {
+  text-align:center;
+  background-color: rgb(1 21 40);
+  border-radius: 3px;
+  margin-left: auto;
+  margin-right: auto;
+  box-sizing: border-box;
+}
+
+.card-container {
+  margin: auto;
+  display: flex;
+  width: 100%;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+
+.bare-section p {
+  color: #ffffffc1;
+}
+
+.nav a:first-child {
+  display: none;
+}
+
+.title-banner-main {
+  text-align: center;
+  padding: 5em 2em;
+  box-sizing: border-box;
+  min-height: 300px;
+}
+
+.title-banner-main img {
+  display: inline-block;
+}
+
+.title {
+  font-size: 2em;
+
+}
+
+#video-container {
+  display: none;
+  width: 100%;
+  height: 75%;
+  position: relative;
+}
+
+#video {
+  display: none;
+  height: 100%;
+  width: 100%;
+}
+
+.card-video {
+  height: 300px;
+  width: 100%;
+}
+
+#video-close {
+  width: 1em;
+  position: absolute;
+  right: 3em;
+  border-radius: 5px;
+  border: 5px solid black;
+  background-color: black;
+}
+
+.spacer {
+  display: block;
+  width: 100%;
+  height: 60px;
+}
+
+.nav {
+  top: 10px;
+  width: 100%;
+  padding: 1em;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+}
+
+.nav a {
+  text-decoration: none;
+  padding: 5px;
+  border: solid 1px white;
+}
+
+.nav a:hover {
+  text-decoration: underline;
+}
+
+#hamburger {
+  display: none;
+}
+
+.nav a,
+.nav-collapsed a {
+  color: white;
+  display: inline-block;
+  margin: 10px 10px;
+  
+}
+
+#projects {
+  position: relative;
+  background-color: #0d121d;
+  padding: 1em;
+  margin-top:100px;
+  box-sizing: border-box;
+
+
+
+
+}
+
+#projects-container {
+  min-height: 200px;
+  position: relative;
+  padding: 5em 0;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 1em;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-evenly;
+}
+
+.card {
+  padding: 1%;
+  margin-bottom: 10px;
+  box-sizing: border-box;
+  padding: 0.5em;
+  justify-content: center;
+  color: white;
+  display: inline-flex;
+  margin-top: 0;
+  flex-wrap: wrap;
+  margin: 0 1rem 2rem;
+}
+
+.project-card{
+  width:400px;
+  z-index: 5;
+  margin: 2em 0;
+  padding: 1em;
+  display: inline-block;
+  background-color: #0A2542;
+}
+
+.company-image {
+  min-height: 350px;
+  max-width: 400px;
+  background-position: center;
+  background-size: cover;
+  display:flex;
+  flex-grow: 1;
+  justify-content: center;
+  align-items: center;
+}
+
+.company-title {
+    color:#0A2542;
+    background-color: white;
+    padding: 0.5em;
+
+}
+
+.card-body{
+  font-size: 1.1em;
+  background-color: #0A2542;
+  max-width: 50%;
+  min-width: 370px;
+}
+
+.card-body-text{
+  margin: 0 1em;
+
+}
+
+.card.full-width {
+  width: 100%;
+  max-width: 1000px;
+  min-width: 300px;
+  text-align: center;
+}
+
+.card-image {
+  height: 150px;
+  overflow: hidden;
+  background-size: cover;
+  background-position: center;
+}
+
+/* Autoplay video preview: 16:9 box, screenshot shows until the video loads */
+.card-preview {
+  position: relative;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background-color: #000;
+}
+
+.card-preview iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.card-preview iframe.loaded {
+  opacity: 1;
+}
+
+a.menu-link {
+  text-decoration: none;
+}
+
+.menu-link:hover {
+  text-decoration: underline;
+}
+
+.built-with {
+  text-align: center;
+  margin-top: 1em;
+}
+
+.hide {
+  display: none;
+}
+
+.side-image {
+  height: 12rem;
+}
+
+.card-title {
+  font-size: 1.5em;
+  text-align: center;
+  margin: 0.5em
+}
+
+.card-description {
+  text-align: center;
+  padding: 1em 0;
+  border-radius: 5px;
+  color: black;
+  font-size: 1.2em;
+  display: block;
+  background-color: white;
+}
+
+.card-menu {
+  box-sizing: border-box;
+  margin-top: 1em;
+  display: flex;
+  font-size: 1em;
+  justify-content: space-around;
+  align-items: center;
+
+}
+
+.menu-link {
+  display: inline-block;
+  box-sizing: border-box;
+  /* background-color: rgba(0, 0, 0, 0.5); */
+  cursor: pointer;
+  color: #ffffffc1;
+  padding: 0.4em;
+
+}
+
+@media (max-width:950px) {
+  .card {
+    box-sizing: border-box;
+    margin: 10px auto;
+    max-width: 400px;
+    width: 100%;
+    border-radius: 5px;
+    padding: 10px;
+  }
+
+  .card-video {
+    height: 50vw;
+  }
+
+  .card img {
+    min-width: 300px;
+    width: 100%;
+  }
+
+  .project-card {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  
+}
+
+.icon {
+  width: 1em;
+}
+
+.particles-js-canvas-el{
+  position: absolute;
+  top:0;
+  left:0;
+  height: 100%;
+  width: 100%;
+  z-index: 0;
+  }
+
+
+
+/* MIND-MAP NAV: headshot in the middle, one branch in each direction:
+   sections top / right / bottom, external links on the left */
+.mind-map {
+  --line: rgba(255, 255, 255, 0.6);
+  --node-h: 2.25rem;
+  --spine: 1rem;        /* external link -> spine, spine -> Links toggle */
+  --gap-x: 2.5rem;      /* side node -> headshot */
+  --gap-y: 1.75rem;     /* top/bottom node -> headshot */
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template-areas:
+    "top    top    top"
+    "left   center right"
+    "bottom bottom bottom";
+  column-gap: var(--gap-x);
+  row-gap: var(--gap-y);
+  align-items: center;
+  margin: 0 auto 2rem;
+}
+
+.mind-map-center {
+  grid-area: center;
+  justify-self: center;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid var(--line);
+  background-color: var(--trans_black);
+}
+
+.mind-map-branch {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+/* shrink to the toggle so the external links can open beside it */
+.mind-map-branch.left {
+  grid-area: left;
+  justify-self: end;
+}
+
+.mind-map-branch.top    { grid-area: top;    align-items: center; }
+.mind-map-branch.bottom { grid-area: bottom; align-items: center; }
+.mind-map-branch.right  { grid-area: right;  align-items: flex-start; }
+
+.mind-map-node {
+  position: relative;
+  height: var(--node-h);
+  line-height: calc(var(--node-h) - 2px);
+  padding: 0 1rem;
+  border: 1px solid var(--line);
+  border-radius: calc(var(--node-h) / 2);
+  background-color: var(--trans_black);
+  color: white;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.mind-map-node:hover,
+.mind-map-node:focus-visible {
+  background-color: white;
+  color: #0A2542;
+}
+
+.mind-map-node .fa {
+  margin-left: 0.3em;
+  font-size: 0.8em;
+  opacity: 0.8;
+}
+
+button.mind-map-node {
+  font: inherit;
+  cursor: pointer;
+}
+
+.mind-map-toggle .fa {
+  transition: transform 0.2s ease;
+}
+
+.mind-map-branch.left.is-open .mind-map-toggle .fa {
+  transform: rotate(45deg); /* plus -> x */
+}
+
+/* External links: a second level hanging off the Links toggle, hidden until
+   it's opened (visibility also takes them out of the tab order) */
+.mind-map-sub {
+  position: absolute;
+  right: 100%;
+  top: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.6rem;
+  padding-right: calc(var(--spine) * 2);
+  visibility: hidden;
+  opacity: 0;
+  transform: translate(0.75rem, -50%);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s linear 0.2s;
+}
+
+.mind-map-branch.left.is-open .mind-map-sub {
+  visibility: visible;
+  opacity: 1;
+  transform: translate(0, -50%);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+/* Connector lines */
+.mind-map-node::after,
+.mind-map-sub::before,
+.mind-map-sub::after,
+.mind-map-branch.left::after,
+.mind-map-branch.right::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+}
+
+/* external links: each link -> vertical spine */
+.mind-map-sub .mind-map-node::after {
+  top: 50%;
+  left: 100%;
+  width: var(--spine);
+  border-top: 2px solid var(--line);
+}
+
+/* external links: spine from the first link's middle to the last link's */
+.mind-map-sub::before {
+  top: calc(var(--node-h) / 2);
+  bottom: calc(var(--node-h) / 2);
+  right: var(--spine);
+  border-left: 2px solid var(--line);
+}
+
+/* external links: spine -> Links toggle */
+.mind-map-sub::after {
+  top: 50%;
+  right: 0;
+  width: var(--spine);
+  border-top: 2px solid var(--line);
+}
+
+/* left: Links toggle -> headshot */
+.mind-map-branch.left::after {
+  top: 50%;
+  left: 100%;
+  width: var(--gap-x);
+  border-top: 2px solid var(--line);
+}
+
+/* right: headshot -> node */
+.mind-map-branch.right::after {
+  top: 50%;
+  right: 100%;
+  width: var(--gap-x);
+  border-top: 2px solid var(--line);
+}
+
+/* top / bottom: node -> headshot */
+.mind-map-branch.top .mind-map-node::after,
+.mind-map-branch.bottom .mind-map-node::after {
+  left: 50%;
+  height: var(--gap-y);
+  border-left: 2px solid var(--line);
+}
+.mind-map-branch.top .mind-map-node::after    { top: 100%; }
+.mind-map-branch.bottom .mind-map-node::after { bottom: 100%; }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* BREADCRUMB: sticky bar showing which section you're in */
+.breadcrumb {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  padding: 0.6rem 1rem;
+  background-color: rgba(10, 37, 66, 0.85);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  color: white;
+  font-size: 0.95rem;
+}
+
+.breadcrumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.breadcrumb li + li::before {
+  content: '\203A'; /* › */
+  margin: 0 0.6em;
+  opacity: 0.6;
+}
+
+.breadcrumb a {
+  color: white;
+  text-decoration: none;
+}
+
+.breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.breadcrumb [aria-current] {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* smooth scrolling for anchor links, unless the visitor prefers less motion */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* keep anchored sections clear of the sticky breadcrumb */
+.section {
+  scroll-margin-top: 3rem;
+}
+
+/* Below ~800px there's no room for the links beside the toggle, so they
+   drop down below it instead */
+@media (max-width: 800px) {
+  /* no room beside the toggle: the links drop down below it instead */
+  .mind-map-sub {
+    right: 0;
+    top: calc(100% + 0.6rem);
+    z-index: 10;
+    padding-right: 0;
+    transform: translateY(-0.5rem);
+  }
+
+  .mind-map-branch.left.is-open .mind-map-sub {
+    transform: none;
+  }
+
+  .mind-map-sub .mind-map-node {
+    background-color: #0A2542;
+  }
+
+  .mind-map-sub::before,
+  .mind-map-sub::after,
+  .mind-map-sub .mind-map-node::after {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .mind-map {
+    --node-h: 2rem;
+    --spine: 0.6rem;
+    --gap-x: 0.9rem;
+    --gap-y: 1.1rem;
+    font-size: 0.85rem;
+  }
+
+  .mind-map-node {
+    padding: 0 0.7rem;
+  }
+
+  /* "Recent Posts" wraps to two lines rather than run off screen */
+  .mind-map-branch.right .mind-map-node {
+    height: auto;
+    line-height: 1.25;
+    padding: 0.35rem 0.7rem;
+    white-space: normal;
+    text-align: center;
+    border-radius: 1rem;
+  }
+
+  .mind-map-center.side-image {
+    height: 7rem;
+  }
+
+  .title-banner-main {
+    padding: 2em 1em;
+  }
+}
+
+/* Buttons that should look like the links/images they sit beside */
+button.menu-link,
+.video-close-button {
+  border: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+button.menu-link {
+  font-size: 18px;
+}
+
+.video-close-button {
+  position: absolute;
+  right: 3em;
+  padding: 0;
+  background: none;
+  line-height: 0;
+}
+
+.video-close-button #video-close {
+  position: static;
+}

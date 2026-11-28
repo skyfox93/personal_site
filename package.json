@@ -1,24 +1,29 @@
 {
   "name": "personal_site",
-  "version": "1.0.0",
-  "description": "",
-  "main": "main.js",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Skylar Salerno's personal site",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/skyfox93/personal_site.git"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "bugs": {
-    "url": "https://github.com/skyfox93/personal_site/issues"
+  "homepage": "https://skylarsalerno.com",
+  "engines": {
+    "node": ">=20.19"
   },
-  "homepage": "https://github.com/skyfox93/personal_site#readme",
   "dependencies": {
-    "@glidejs/glide": "^3.6.0",
-    "rss-parser": "^3.12.0"
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "swiper": "^14.5.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.0",
+    "vite": "^8.4.0"
   }
 }
