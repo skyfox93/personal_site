@@ -84,7 +84,7 @@ export default function RecentPosts() {
         // mounted once the posts are in, so loop mode starts with real slides
         <Swiper
           modules={[Navigation, Pagination, Keyboard]}
-          loop={items.length > 1}
+          loop={false}
           spaceBetween={24}
           navigation
           pagination={{ clickable: true }}
