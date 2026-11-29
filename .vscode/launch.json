@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "site",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "python3 -m http.server 8123"
+    },
+    {
+      "name": "vite",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "npm run dev -- --port 5173 --strictPort"
+    }
+  ]
+}

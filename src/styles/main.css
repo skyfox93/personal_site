@@ -260,7 +260,7 @@ body {
 .card-preview {
   position: relative;
   height: auto;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 3/2;
   background-color: #000;
 }
 
@@ -271,6 +271,7 @@ body {
   height: 100%;
   border: 0;
   opacity: 0;
+  margin:0;
   transition: opacity 0.4s ease;
 }
 
@@ -307,10 +308,9 @@ a.menu-link {
 
 .card-description {
   text-align: center;
-  padding: 1em 0;
+  padding: 0.6em;
   border-radius: 5px;
   color: black;
-  font-size: 1.2em;
   display: block;
   background-color: white;
 }

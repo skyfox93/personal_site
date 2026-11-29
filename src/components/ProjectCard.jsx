@@ -4,8 +4,18 @@ import { useEffect, useRef, useState } from 'react'
 const previewUrlFor = (videoURL) => {
   if (!videoURL?.includes('player.vimeo.com')) return null
   const url = new URL(videoURL)
-  for (const param of ['autoplay', 'muted', 'loop', 'dnt']) url.searchParams.set(param, '1')
-  for (const param of ['title', 'byline', 'portrait']) url.searchParams.set(param, '0')
+  const playerParams = {
+    autoplay: 1,
+    muted: 1,
+    loop: 1,
+    play_button_position:"center",
+    quality_selector: 0,
+    title: 0,
+    byline: 0,
+    portrait: 0
+
+  }
+  for (const [param, val] of Object.entries(playerParams)) url.searchParams.set(param, val)
   return url.toString()
 }
 
