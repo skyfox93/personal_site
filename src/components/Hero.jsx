@@ -35,7 +35,7 @@ export default function Hero() {
           </div>
           <nav className='mind-map' aria-label='Site'>
             <div className='mind-map-branch top'>
-              <a href='#projects' className='mind-map-node'>Personal Projects</a>
+              <a href='#projects' className='mind-map-node'>Demos</a>
             </div>
             <div ref={branchRef} className={`mind-map-branch left${linksOpen ? ' is-open' : ''}`}>
               <div className='mind-map-sub' id='external-links'>
@@ -63,7 +63,7 @@ export default function Hero() {
               <a href='#blog-section' className='mind-map-node'>Recent Posts</a>
             </div>
             <div className='mind-map-branch bottom'>
-              <a href='#professional' className='mind-map-node'>Professional Work</a>
+              <a href='#professional' className='mind-map-node'>Work</a>
             </div>
           </nav>
           <div className='description flex-centered'>

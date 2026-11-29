@@ -2,8 +2,8 @@ import { jobs } from '../data/jobs.js'
 
 export default function ProfessionalWork() {
   return (
-    <div id='professional' className='section' data-crumb='Professional Work'>
-      <h2>Professional Work</h2>
+    <div id='professional' className='section' data-crumb='Work'>
+      <h2>Work</h2>
       <div className='card-container'>
         {jobs.map((job) => (
           <div key={job.company} className='card full-width'>

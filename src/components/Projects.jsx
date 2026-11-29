@@ -25,9 +25,9 @@ export default function Projects() {
   useParticles(particlesRef)
 
   return (
-    <div id='projects' className='section' data-crumb='Personal Projects'>
+    <div id='projects' className='section' data-crumb='Demos'>
       <div id={PARTICLES_ID} ref={particlesRef} />
-      <h2>Fun Projects</h2>
+      <h2>Demos</h2>
       <div id='projects-container'>
         {projects.map((project) => (
           <ProjectCard key={project.title} project={project} />
