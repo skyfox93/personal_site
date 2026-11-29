@@ -277,6 +277,7 @@ body {
 
 .card-preview iframe.loaded {
   opacity: 1;
+  z-index: 5;
 }
 
 a.menu-link {
