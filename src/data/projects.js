@@ -10,7 +10,7 @@ export const projects = [
   {
     title: 'Spinoff',
     description: "Share and edit your friend's photos",
-    url: 'https://skyfox93.github.io/newimagedit',
+    url: '/spinoff/',
     videoURL: 'https://player.vimeo.com/video/331844687?byline=0&portrait=0',
     imageURL: '/images/spinoff.png',
     code: 'https://github.com/skyfox93/spinoff-front',
