@@ -7,7 +7,7 @@ import { prefersReducedMotion } from './ProjectCard';
 function useNearViewport(ref, enabled) {
   const [near, setNear] = useState(false);
   useEffect(() => {
-    if (!enabled || !ref.current || !('IntersectionObserver' in window) || prefersReducedMotion()) return;
+    if (!enabled || !ref.current || !('IntersectionObserver' in window) ) return;
     const observer = new IntersectionObserver(
       ([entry]) => setNear(entry.isIntersecting),
       { rootMargin: '200px 0px' }
@@ -21,9 +21,6 @@ export function CardImage({ imageURL, videoURL }) {
   const previewUrl = previewUrlFor(videoURL);
   const ref = useRef(null);
   const showPreview = useNearViewport(ref, Boolean(previewUrl));
-  const [loaded, setLoaded] = useState(false);
-
-  useEffect(() => { if (!showPreview) setLoaded(false); }, [showPreview]);
 
   return (
     <div
@@ -37,8 +34,8 @@ export function CardImage({ imageURL, videoURL }) {
           title='Project video preview'
           allow='autoplay; fullscreen; picture-in-picture'
           allowFullScreen
-          className={loaded ? 'loaded' : undefined}
-          onLoad={() => setLoaded(true)} />
+          className="loaded"
+        />
       )}
     </div>
   );
