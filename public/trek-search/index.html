@@ -61,7 +61,7 @@
 		// The app is on another origin, so the response can't be read (no-cors);
 		// a quick answer to a second request is the sign that it's awake.
 		const APP = "https://trek-ai-search-ec44e6a57b50.herokuapp.com/";
-		const GIVE_UP_AFTER = 90000; // ms
+		const GIVE_UP_AFTER = 20000; // ms
 		const status = document.getElementById("status");
 		const started = Date.now();
 
@@ -81,7 +81,7 @@
 		}
 
 		function giveUp() {
-			status.innerHTML = 'The app is taking longer than usual. <a href="' + APP + '">Open it anyway</a>.';
+			status.innerHTML = 'Unable to connect.  <a href="' + APP + '"> Try it again< /a>?';
 		}
 
 		async function wake() {
@@ -104,8 +104,8 @@
 		const tick = setInterval(() => {
 			const elapsed = Date.now() - started;
 			if (elapsed > 4000 && !document.body.classList.contains("done") && elapsed <= GIVE_UP_AFTER) {
-				status.textContent = "Waking up the server. This can take up to 30 seconds… (" + Math.round(elapsed / 1000) + "s)";
-			}
+				status.textContent = "Waking the Server" + Math.round(elapsed / 1000) + " / 10)";
+			} 
 		}, 1000);
 		wake().finally(() => clearInterval(tick));
 	</script>
