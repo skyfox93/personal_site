@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Spinoff · Skylar Salerno</title>
+	<meta name="description" content="Spinoff: share and edit your friends' photos. Loading the app…">
+	<link rel="icon" href="../favicon.ico">
+	<link href="https://fonts.googleapis.com/css?family=Open+Sans:400,600&display=swap" rel="stylesheet">
+	<style>
+		:root {
+			--bg: #0A2542;
+			--bg-deep: rgb(1 21 40);
+			--text: #ffffff;
+			--muted: rgba(255, 255, 255, 0.7);
+			--accent: #f2a541;
+		}
+		* { box-sizing: border-box; }
+		html, body { height: 100%; margin: 0; }
+		body {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			padding: 24px 16px;
+			background: radial-gradient(ellipse at top, var(--bg), var(--bg-deep) 70%);
+			color: var(--text);
+			font-family: 'Open Sans', sans-serif;
+			text-align: center;
+		}
+		main { max-width: 480px; }
+		.mark { width: 56px; height: 56px; color: var(--accent); animation: pulse 1.6s ease-in-out infinite; }
+		h1 { margin: 20px 0 8px; font-size: 26px; font-weight: 600; letter-spacing: -0.01em; }
+		.dek { margin: 0 0 28px; color: var(--muted); }
+		.bar { height: 4px; border-radius: 2px; background: rgba(255, 255, 255, 0.15); overflow: hidden; }
+		.bar span { display: block; height: 100%; width: 40%; border-radius: 2px; background: var(--accent); animation: slide 1.4s ease-in-out infinite; }
+		.status { min-height: 3em; margin: 16px 0 0; font-size: 14px; color: var(--muted); }
+		a { color: var(--accent); }
+		.done .bar span { width: 100%; animation: none; }
+		.done .mark { animation: none; }
+		@keyframes slide { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+		@keyframes pulse { 50% { transform: translateY(-4px); opacity: 0.75; } }
+		@media (prefers-reduced-motion: reduce) {
+			.mark, .bar span { animation: none; }
+			.bar span { width: 100%; opacity: 0.5; }
+		}
+	</style>
+</head>
+<body>
+	<main id="loader">
+		<svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3 7.2 5H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3.2L15 3H9Zm3 5a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2.2a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6Z" fill="currentColor"/></svg>
+		<h1>Spinoff</h1>
+		<p class="dek">Share and edit your friends’ photos</p>
+		<div class="bar" role="progressbar" aria-label="Loading the app"><span></span></div>
+		<p class="status" id="status" aria-live="polite">Starting the app…</p>
+		<noscript><p><a href="https://skyfox93.github.io/newimagedit">Open Spinoff</a></p></noscript>
+	</main>
+
+	<script>
+		// The front end is on GitHub Pages, but its API runs on a server that sleeps
+		// when idle. This page wakes the API in the background and redirects to the
+		// app once it answers. The API is on another origin, so the response can't be
+		// read (no-cors); a quick answer to a second request means it's awake.
+		const APP = "https://skyfox93.github.io/newimagedit";
+		// TODO: set to the Spinoff API's URL (e.g. "https://<app>.herokuapp.com/").
+		// While empty, the page pings the front end, which answers straight away.
+		const WAKE = "";
+		const GIVE_UP_AFTER = 90000; // ms
+		const status = document.getElementById("status");
+		const started = Date.now();
+
+		function ping(timeout) {
+			const controller = new AbortController();
+			const timer = setTimeout(() => controller.abort(), timeout);
+			const t0 = Date.now();
+			return fetch((WAKE || APP) + "?wake=" + t0, { mode: "no-cors", cache: "no-store", signal: controller.signal })
+				.then(() => Date.now() - t0)
+				.finally(() => clearTimeout(timer));
+		}
+
+		function go() {
+			document.body.classList.add("done");
+			status.textContent = "Ready. Opening the app…";
+			location.replace(APP);
+		}
+
+		function giveUp() {
+			status.innerHTML = 'The app is taking longer than usual. <a href="' + APP + '">Open it anyway</a>.';
+		}
+
+		async function wake() {
+			for (;;) {
+				if (Date.now() - started > GIVE_UP_AFTER) return giveUp();
+				try {
+					const ms = await ping(30000);
+					// A fast answer means the app was already running.
+					if (ms < 3000) return go();
+					// A slow answer means it just booted; confirm with a quick second request.
+					const again = await ping(5000);
+					if (again < 3000) return go();
+				} catch (error) {
+					// Network error or timeout while the dyno boots: try again shortly.
+					await new Promise(resolve => setTimeout(resolve, 1500));
+				}
+			}
+		}
+
+		const tick = setInterval(() => {
+			const elapsed = Date.now() - started;
+			if (elapsed > 4000 && !document.body.classList.contains("done") && elapsed <= GIVE_UP_AFTER) {
+				status.textContent = "Waking up the server. This can take up to 30 seconds… (" + Math.round(elapsed / 1000) + "s)";
+			}
+		}, 1000);
+		wake().finally(() => clearInterval(tick));
+	</script>
+</body>
+</html>
