@@ -10,7 +10,7 @@ export const projects = [
   {
     title: 'Spinoff',
     description: "Share and edit your friend's photos",
-    url: '/spinoff/',
+    url: 'https://spinoff-front-e6920b3faf65.herokuapp.com',
     videoURL: 'https://player.vimeo.com/video/1251191502?autopause=0&player_id=0&app_id=58479&autoplay=1',
     imageURL: '/images/spinoff.png',
     code: 'https://github.com/skyfox93/spinoff-front',
