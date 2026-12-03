@@ -50,20 +50,17 @@ const toReact = (from, keyPrefix = '') => {
   return out
 }
 
-// { cover, readMinutes, body } for one feed item; body is renderable React nodes
+// { readMinutes, body } for one feed item; body is renderable React nodes
 export const parsePost = (html, title) => {
   const doc = new DOMParser().parseFromString(html, 'text/html')
 
-  const cover = [...doc.querySelectorAll('img')]
-    .map((img) => img.getAttribute('src'))
-    .find((src) => isWebUrl(src) && !isTrackingPixel(src))
   const words = doc.body.textContent.trim().split(/\s+/).length
 
   // many posts open by repeating their title as a heading
   const first = doc.body.firstElementChild
   if (first && /^H[1-6]$/.test(first.tagName) && sameText(first.textContent, title)) first.remove()
 
-  return { cover, readMinutes: Math.max(1, Math.round(words / 230)), body: toReact(doc.body) }
+  return { readMinutes: Math.max(1, Math.round(words / 230)), body: toReact(doc.body) }
 }
 
 // rss2json gives "2023-04-28 21:04:47" (UTC)
