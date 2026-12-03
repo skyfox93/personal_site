@@ -35,34 +35,27 @@ function useFeed() {
 }
 
 function PostCard({ item }) {
-  const { cover, readMinutes, body } = useMemo(() => parsePost(item.content, item.title), [item])
+  const { readMinutes, body } = useMemo(() => parsePost(item.content, item.title), [item])
   const tags = (item.categories || []).slice(0, 3)
 
   return (
     <article className='post-card'>
-      {cover ? (
-        <div className='post-card-media'>
-          <img src={cover} alt='' loading='lazy' />
-        </div>
-      ) : (
-        // no image in the post: show its first tag on a gradient instead
-        <div className='post-card-media no-image'>
-          <span className='post-card-media-label'>{tags[0] ? `#${tags[0]}` : 'Blog'}</span>
-        </div>
-      )}
-      <div className='post-card-body'>
-        <p className='post-card-meta'>
-          <time dateTime={toIsoDate(item.pubDate)}>{formatDate(item.pubDate)}</time>
-          <span className='post-card-dot'>·</span>
-          <span>{readMinutes} min read</span>
-        </p>
-        <h3 className='post-card-title'>{item.title}</h3>
-        <ul className='post-card-tags'>
-          {tags.map((tag) => <li key={tag} className='tech-keyword'>{tag}</li>)}
-        </ul>
-        {/* Focusable so it can be scrolled from the keyboard; swiper-no-swiping
-            lets you drag-select text without the carousel moving. */}
-        <div className='post-card-reader swiper-no-swiping' tabIndex={0} role='region' aria-label={`Full text: ${item.title}`}>
+      {/* The whole body scrolls, header included. Focusable so it can be
+          scrolled from the keyboard; swiper-no-swiping lets you drag-select
+          text without the carousel moving. */}
+      <div className='post-card-body swiper-no-swiping' tabIndex={0} role='region' aria-label={item.title}>
+        <header className='post-card-header'>
+          <p className='post-card-meta'>
+            <time dateTime={toIsoDate(item.pubDate)}>{formatDate(item.pubDate)}</time>
+            <span className='post-card-dot'>·</span>
+            <span>{readMinutes} min read</span>
+          </p>
+          <h3 className='post-card-title'>{item.title}</h3>
+          <ul className='post-card-tags'>
+            {tags.map((tag) => <li key={tag} className='tech-keyword'>{tag}</li>)}
+          </ul>
+        </header>
+        <div className='post-card-reader'>
           {body}
         </div>
       </div>
@@ -75,7 +68,7 @@ export default function RecentPosts() {
 
   return (
     <div id='blog-section' className='section' data-crumb='Recent Posts'>
-      <h3>Recent Posts:</h3>
+      <h2 className='blog-heading'>Recent Posts</h2>
       {status === 'error' ? (
         <p className='post-card-fallback'>
           Couldn't load recent posts right now. <a href={BLOG_URL}>Read the blog on Medium</a>
