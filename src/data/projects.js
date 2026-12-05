@@ -3,7 +3,7 @@ export const projects = [
     title: 'Trek Script Search',
     description: 'Search Star Trek scripts three ways: keywords, RAG, and an AI agent',
     url: '/trek-search/',
-    imageURL: '/images/trek-search.svg',
+    imageURL: '/images/trek-search.png',
     code: 'https://github.com/skyfox93/quote-search',
     tech: ['Ruby on Rails', 'Postgres', 'OpenAI'],
   },
