@@ -544,17 +544,17 @@ button.mind-map-node {
 .mind-map-branch.top .mind-map-node::after    { top: 100%; }
 .mind-map-branch.bottom .mind-map-node::after { bottom: 100%; }
 
-/* Gentle float: each node drifts a few px back and forth, perpendicular to
+/* Gentle float: each node drifts ~8px back and forth, perpendicular to
    its connector line so it never pulls away from it. Delays stagger them so
    they don't move in lockstep. */
 @keyframes mind-map-float-x {
-  0%, 100% { translate: -3px 0; }
-  50%      { translate: 3px 0; }
+  0%, 100% { translate: -8px 0; }
+  50%      { translate: 8px 0; }
 }
 
 @keyframes mind-map-float-y {
-  0%, 100% { translate: 0 -3px; }
-  50%      { translate: 0 3px; }
+  0%, 100% { translate: 0 -8px; }
+  50%      { translate: 0 8px; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
