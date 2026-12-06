@@ -557,28 +557,33 @@ button.mind-map-node {
   50%      { translate: 0 8px; }
 }
 
-@media (prefers-reduced-motion: no-preference) {
+/* Floating nodes by default; only switched off for visitors who ask for less motion */
+.mind-map-branch > .mind-map-node {
+  animation: 3.2s ease-in-out infinite;
+}
+
+.mind-map-branch.top > .mind-map-node {
+  animation-name: mind-map-float-x;
+}
+
+.mind-map-branch.bottom > .mind-map-node {
+  animation-name: mind-map-float-x;
+  animation-delay: -1.6s;
+}
+
+.mind-map-branch.left > .mind-map-node {
+  animation-name: mind-map-float-y;
+  animation-delay: -0.8s;
+}
+
+.mind-map-branch.right > .mind-map-node {
+  animation-name: mind-map-float-y;
+  animation-delay: -2.4s;
+}
+
+@media (prefers-reduced-motion: reduce) {
   .mind-map-branch > .mind-map-node {
-    animation: 3.2s ease-in-out infinite;
-  }
-
-  .mind-map-branch.top > .mind-map-node {
-    animation-name: mind-map-float-x;
-  }
-
-  .mind-map-branch.bottom > .mind-map-node {
-    animation-name: mind-map-float-x;
-    animation-delay: -1.6s;
-  }
-
-  .mind-map-branch.left > .mind-map-node {
-    animation-name: mind-map-float-y;
-    animation-delay: -0.8s;
-  }
-
-  .mind-map-branch.right > .mind-map-node {
-    animation-name: mind-map-float-y;
-    animation-delay: -2.4s;
+    animation: none;
   }
 }
 
@@ -636,9 +641,13 @@ button.mind-map-node {
 }
 
 /* smooth scrolling for anchor links, unless the visitor prefers less motion */
-@media (prefers-reduced-motion: no-preference) {
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
   html {
-    scroll-behavior: smooth;
+    scroll-behavior: auto;
   }
 }
 
@@ -699,6 +708,32 @@ button.mind-map-node {
 
   .mind-map-center.side-image {
     height: 7rem;
+  }
+
+  /* Demo cards run edge to edge, with tighter spacing inside */
+  #projects,
+  #projects-container {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .project-card {
+    width: 100%;
+    margin: 1em 0;
+    padding: 0.5em;
+  }
+
+  .project-card .card-title {
+    margin: 0.25em 0 0.4em;
+  }
+
+  .project-card .card-description {
+    padding: 0.4em;
+  }
+
+  .project-card .card-menu,
+  .project-card .built-with {
+    margin-top: 0.5em;
   }
 }
 

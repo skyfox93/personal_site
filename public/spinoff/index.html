@@ -52,17 +52,16 @@
 		<p class="dek">Share and edit your friends’ photos</p>
 		<div class="bar" role="progressbar" aria-label="Loading the app"><span></span></div>
 		<p class="status" id="status" aria-live="polite">Starting the app…</p>
-		<noscript><p><a href="https://skyfox93.github.io/newimagedit">Open Spinoff</a></p></noscript>
+		<noscript><p><a href="https://spinoff-front-e6920b3faf65.herokuapp.com/">Open Spinoff</a></p></noscript>
 	</main>
 
 	<script>
-		// The front end is on GitHub Pages, but its API runs on a server that sleeps
-		// when idle. This page wakes the API in the background and redirects to the
-		// app once it answers. The API is on another origin, so the response can't be
-		// read (no-cors); a quick answer to a second request means it's awake.
-		const APP = "https://skyfox93.github.io/newimagedit";
-		// TODO: set to the Spinoff API's URL (e.g. "https://<app>.herokuapp.com/").
-		// While empty, the page pings the front end, which answers straight away.
+		// The app runs on a Heroku dyno that sleeps when idle. This page wakes it in
+		// the background and redirects once it answers. It's on another origin, so
+		// the response can't be read (no-cors); a quick answer to a second request
+		// means it's awake.
+		const APP = "https://spinoff-front-e6920b3faf65.herokuapp.com/";
+		// Optional: a separate API to wake as well. While empty, the app itself is pinged.
 		const WAKE = "";
 		const GIVE_UP_AFTER = 90000; // ms
 		const status = document.getElementById("status");
